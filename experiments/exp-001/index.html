@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Հայկ in Grabar — Գրակարգ</title>
+<link rel="stylesheet" href="../../assets/grakarg.css">
+</head>
+<body>
+<header class="g-header">
+  <div class="g-container g-header__inner">
+    <a class="g-brand" href="../">
+      <span class="g-brand__mark" aria-hidden="true">#ₖ</span>
+      <span class="g-brand__name">Գրակարգ</span>
+      <span class="g-brand__latin">/ grakarg</span>
+    </a>
+    <nav class="g-nav" aria-label="Main">
+      <a href="/reports/">reports</a>
+      <a href="../" aria-current="page">experiments</a>
+      <a href="/findings/">findings</a>
+      <a href="/tirn/">tirn</a>
+      <a href="/about/">about</a>
+    </nav>
+  </div>
+</header>
+<main class="g-container g-main">
+<article class="g-article">
+  <header class="g-article__head">
+    <div class="g-meta">
+      <span class="g-id g-id--experiment">EXP-001</span>
+      <time datetime="2026-11-26">2026-11-26</time>
+      <span>· alphabet ᴳ</span>
+    </div>
+    <h1>Հայկ in Grabar</h1>
+    <p class="g-article__lead" lang="en">Value, reduction, column sum, serial, and atbash of Հայկ in Grabar.</p>
+    <ul class="g-ops" aria-label="Operations used"><li><a class="g-op" href="/tirn/#value">#</a></li><li><a class="g-op" href="/tirn/#serial">№</a></li><li><a class="g-op" href="/tirn/#column">#ₖ</a></li><li><a class="g-op" href="/tirn/#ciphers">σ:atbash</a></li></ul>
+  </header>
+  <div class="g-prose" lang="en">
+    <section>
+<h2>Հայկ</h2>
+<ul class="g-letters" aria-label="Letters of Հայկ"><li class="g-letter"><span class="g-letter__glyph">Հ</span><span class="g-letter__vals"># 70 · № 16</span></li><li class="g-letter"><span class="g-letter__glyph">Ա</span><span class="g-letter__vals"># 1 · № 1</span></li><li class="g-letter"><span class="g-letter__glyph">Յ</span><span class="g-letter__vals"># 300 · № 21</span></li><li class="g-letter"><span class="g-letter__glyph">Կ</span><span class="g-letter__vals"># 60 · № 15</span></li></ul>
+<pre class="g-derivation" aria-label="Derivation">alphabet ᴳ
+1. ⟨Հայկ⟩ᴳ = Հ·Ա·Յ·Կ    <span class="g-why">given; tokenize</span>
+2. #⟨Հայկ⟩ᴳ = 70+1+300+60 = <span class="g-val">431</span>    <span class="g-why">#, 1</span>
+3. #₁⟨Հայկ⟩ᴳ = 431 ⟶ <span class="g-val">8</span>    <span class="g-why">reduce, 2</span>
+4. #ₖ⟨Հայկ⟩ᴳ = 7+1+3+6 = <span class="g-val">17</span>    <span class="g-why">column sum, 1</span>
+5. №⟨Հայկ⟩ᴳ = 16+1+21+15 = <span class="g-val">53</span>    <span class="g-why">№, 1</span>
+6. σ:atbash ⟨Հայկ⟩ᴳ = ⟨ՅՔՀՆ⟩ᴳ    <span class="g-why">atbash (i ↦ 37−i), 1</span>
+7. #⟨ՅՔՀՆ⟩ᴳ = 300+9000+70+400 = <span class="g-val">9770</span>    <span class="g-why">#, 6</span>
+8. #₁⟨ՅՔՀՆ⟩ᴳ = 9770 ⟶ 23 ⟶ <span class="g-val">5</span>    <span class="g-why">reduce, 7</span></pre>
+<span class="g-derivation__caption">derive(steps, { format: "unicode" }) · tirjs 1.0.0</span>
+</section>
+    <div class="g-table-wrap"><table class="g-table">
+<thead><tr><th scope="col">word</th><th scope="col">alphabet</th><th scope="col">#</th><th scope="col">#ₖ</th><th scope="col">№</th></tr></thead>
+<tbody><tr><td>Հայկ</td><td class="g-mono">ᴳ</td><td class="g-num">431</td><td class="g-num">17</td><td class="g-num">53</td></tr></tbody>
+</table></div>
+    
+    
+  </div>
+  <nav class="g-pager" aria-label="More experiments">
+    
+    <a class="g-pager__next" href="../exp-002/"><span class="g-pager__dir">EXP-002 →</span>Հուր in two alphabets</a>
+  </nav>
+</article>
+</main>
+<footer class="g-footer">
+  <div class="g-container g-footer__inner">
+    <span>grakarg · armenian letter–number lab</span>
+    <span>computed with <a href="https://www.npmjs.com/package/tirjs">tirjs</a></span>
+  </div>
+</footer>
+</body>
+</html>

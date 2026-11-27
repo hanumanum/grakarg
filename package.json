@@ -1,0 +1,22 @@
+{
+  "name": "grakarg",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Armenian letter–number calculations on top of tirjs.",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "grakarg": "./src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/cli.js",
+    "calculate": "node src/cli.js",
+    "publish": "node src/publish.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "tirjs": "github:hanumanum/tirjs#v1.0.0"
+  }
+}

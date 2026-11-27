@@ -1,0 +1,29 @@
+---
+description: Lab notebook visual style for the static experiment blog
+alwaysApply: true
+---
+
+# Grakarg style
+
+The blog is a static research log. Full rules: `STYLE.md`. Markup: `components.html`. Styles: `assets/grakarg.css`.
+
+The blog root is `experiments/`. Generate the HTML locally with `npm run publish` and push those files to GitHub. A reader needs no server and no JavaScript.
+
+## Always
+- Use only classes from `assets/grakarg.css` (prefix `g-`). Copy markup from `components.html`.
+- Use only the CSS tokens (`var(--g-…)`). Never write a raw hex, font name, or new spacing value in a page.
+- Every page: `<html lang="hy">`, `.g-header` → `<main class="g-container g-main">` → `.g-footer`, one `<h1>`.
+- Mono for anything computed. Sans for prose.
+- Entries have permanent IDs `EXP-NNN`, `FIND-NNN`, `REP-NNN`. Experiment URL `experiments/exp-NNN/index.html`.
+- Every value, derivation, and table cell comes from tirjs. Never type or compute a value by hand.
+- Derivations: `<pre class="g-derivation">` with `.g-val`, `.g-why`, and `.g-bot`. State the alphabet. For Ashkharabar letters Ու, և, Օ, and Ֆ, state the mode or use `#*`.
+- Show every interpretive option rather than picking one.
+- Use real elements: `<a>`, `<nav>`, `<time datetime>`, `<table>` with `<th scope>`, `<ul>` for chips and tiles.
+
+## Never
+- No new colours, gradients, shadows, rounded corners, emoji, photos, or decorative images.
+- No JavaScript required to read a page. No application server.
+- No `--g-undefined` red except for ⊥.
+- No ASCII TirN on public pages. Use Unicode (`#⟨w⟩ᴳ`).
+- No interpretive claims ("proves", "hidden meaning"). Report the values.
+- No lorem ipsum. Missing content is a `[BRACKETED PLACEHOLDER]`.

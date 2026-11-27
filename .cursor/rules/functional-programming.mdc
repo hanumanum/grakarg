@@ -1,0 +1,28 @@
+---
+description: Process information only with pure functions
+alwaysApply: true
+---
+
+# Functional programming
+
+Process information with pure functions. Use another style only when the request names it directly.
+
+- The same arguments return the same result.
+- Pass data in and return new data. Leave arguments unchanged.
+- Compose small functions. Prefer expressions over step-by-step mutation.
+- Represent expected failure as data, such as tirjs `{ value, undefinedBy }`.
+- Keep effects at the edge: reading arguments, writing an HTML file, printing. The calculation itself stays pure.
+- Do not add classes, `this`, or shared mutable module state.
+
+```javascript
+export const withReduced = (amount) =>
+  amount.value === null
+    ? amount
+    : { value: reduce(amount.value), undefinedBy: [] };
+```
+
+```javascript
+// Mutation is not a calculation.
+total += part;
+report.lines.push(line);
+```

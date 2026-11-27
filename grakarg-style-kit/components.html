@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grakarg — Component library</title>
+<link rel="stylesheet" href="assets/grakarg.css">
+<style>
+  /* library page only */
+  .lib-section { display: flex; flex-direction: column; gap: 16px; padding-block: 32px; border-bottom: 1px dashed #B8C0CC; }
+  .lib-section > h2 { font-size: 22px; }
+  .lib-section > p { margin: 0; color: var(--g-muted); max-width: 720px; }
+  .lib-swatches { display: flex; flex-wrap: wrap; gap: 16px; }
+  .lib-swatch { width: 150px; border: var(--g-border); background: var(--g-paper); }
+  .lib-swatch span { display: block; height: 56px; }
+  .lib-swatch code { display: block; padding: 8px; font-size: 12px; }
+</style>
+</head>
+<body>
+
+<!-- ========== 4.1 Site header ========== -->
+<header class="g-header">
+  <div class="g-container g-header__inner">
+    <a class="g-brand" href="/">
+      <span class="g-brand__mark" aria-hidden="true">#ₖ</span>
+      <span class="g-brand__name">Գրակարգ</span>
+      <span class="g-brand__latin">/ grakarg</span>
+    </a>
+    <nav class="g-nav" aria-label="Main">
+      <a href="/reports/">reports</a>
+      <a href="/experiments/" aria-current="page">experiments</a>
+      <a href="/findings/">findings</a>
+      <a href="/tirn/">tirn</a>
+      <a href="/about/">about</a>
+    </nav>
+  </div>
+</header>
+
+<main class="g-container g-main">
+  <h1>Component library</h1>
+  <p class="g-article__lead">Every component in <code>assets/grakarg.css</code>, rendered with the markup to copy. Rules: <code>STYLE.md</code>.</p>
+
+  <!-- ========== Tokens ========== -->
+  <section class="lib-section" aria-labelledby="t-colour">
+    <h2 id="t-colour">Colour tokens</h2>
+    <p>Kind colours carry meaning. Nothing else is coloured.</p>
+    <div class="lib-swatches">
+      <div class="lib-swatch"><span style="background:#111418"></span><code>--g-ink · REP</code></div>
+      <div class="lib-swatch"><span style="background:#1F4FD1"></span><code>--g-experiment</code></div>
+      <div class="lib-swatch"><span style="background:#0F7A4A"></span><code>--g-finding</code></div>
+      <div class="lib-swatch"><span style="background:#B3261E"></span><code>--g-undefined ⊥</code></div>
+      <div class="lib-swatch"><span style="background:#4A5361"></span><code>--g-muted</code></div>
+      <div class="lib-swatch"><span style="background:#EEF1F6"></span><code>--g-grid</code></div>
+    </div>
+  </section>
+
+  <!-- ========== 4.3 + 4.4 ID badge and meta ========== -->
+  <section class="lib-section" aria-labelledby="c-id">
+    <h2 id="c-id">Entry ID badge · Meta row</h2>
+    <p>Every entry has a permanent ID: kind prefix + 3-digit number. Never reused.</p>
+    <div class="g-meta">
+      <span class="g-id g-id--experiment">EXP-007</span>
+      <span class="g-id g-id--finding">FIND-003</span>
+      <span class="g-id g-id--report">REP-002</span>
+    </div>
+    <div class="g-meta">
+      <span class="g-id g-id--experiment">EXP-007</span>
+      <time datetime="2026-11-26">2026-11-26</time>
+      <span>· alphabet ᴳ ᴬ</span>
+    </div>
+  </section>
+
+  <!-- ========== 4.5 Operator chips ========== -->
+  <section class="lib-section" aria-labelledby="c-ops">
+    <h2 id="c-ops">Operator chips</h2>
+    <p>The TirN operations an entry uses. As links, they open the TirN page for that operator.</p>
+    <ul class="g-ops" aria-label="Operations used">
+      <li><a class="g-op" href="/tirn/#value">#</a></li>
+      <li><a class="g-op" href="/tirn/#serial">№</a></li>
+      <li><a class="g-op" href="/tirn/#column">#ₖ</a></li>
+      <li><a class="g-op" href="/tirn/#ciphers">σ:atbash</a></li>
+    </ul>
+  </section>
+
+  <!-- ========== 4.7 Featured entry ========== -->
+  <section class="lib-section" aria-labelledby="c-feature">
+    <h2 id="c-feature">Featured entry</h2>
+    <p>Home page only, one at a time. The derivation is the image.</p>
+    <article class="g-feature">
+      <div class="g-feature__body">
+        <div class="g-meta"><span class="g-id g-id--experiment">EXP-007</span><time datetime="2026-11-26">2026-11-26</time><span>· alphabet ᴳ ᴬ</span></div>
+        <h3 style="font-size: var(--g-size-h1); font-weight: 800">Հուր in two alphabets</h3>
+        <p class="g-feature__lead">Four letters in Grabar, three in Ashkharabar. Measuring which values move and which stay fixed.</p>
+        <ul class="g-ops" aria-label="Operations used"><li><span class="g-op">#</span></li><li><span class="g-op">№</span></li><li><span class="g-op">#ₖ</span></li></ul>
+        <p style="margin:0" class="g-mono"><a href="/experiments/exp-007/">open experiment →</a></p>
+      </div>
+<pre class="g-derivation" aria-label="Derivation">    alphabet ᴳ
+1.  ⟨Հուր⟩ᴳ = Հ·Ո·Ւ·Ր          <span class="g-why">tokenize</span>
+2.  #⟨Հուր⟩ᴳ = <span class="g-val">12670</span>            <span class="g-why">#, 1</span>
+3.  №⟨Հուր⟩ᴳ = <span class="g-val">106</span>              <span class="g-why">№, 1</span>
+
+    alphabet ᴬ
+4.  #*⟨Հուր⟩ᴬ =
+    { ᵈ 12670 · ⁱ 12070 · ˢ <span class="g-bot">⊥(Ու)</span> }</pre>
+    </article>
+  </section>
+
+  <!-- ========== 4.8 + 4.6 Section label and cards ========== -->
+  <section class="lib-section" aria-labelledby="c-card">
+    <h2 id="c-card">Section label · Log card</h2>
+    <p>Cards sit in <code>.g-grid</code>. One formula line per card: the result, not the method.</p>
+    <div class="g-grid">
+      <h3 class="g-label g-span-all">log</h3>
+      <article class="g-card">
+        <div class="g-meta"><span class="g-id g-id--finding">FIND-003</span></div>
+        <h3 class="g-card__title"><a href="/findings/find-003/">The last letter is 666</a></h3>
+        <p class="g-card__text">Ք = 36th letter; triangular value 36·37/2.</p>
+        <code class="g-card__formula">T(36) = 666</code>
+      </article>
+      <article class="g-card">
+        <div class="g-meta"><span class="g-id g-id--report">REP-002</span></div>
+        <h3 class="g-card__title"><a href="/reports/rep-002/">630 gates of Mashtots</a></h3>
+        <p class="g-card__text">All letter pairs in Grabar, after Sefer Yetzirah's 231.</p>
+        <code class="g-card__formula">C(36,2) = 630 · C(39,2) = 741</code>
+      </article>
+    </div>
+  </section>
+
+  <!-- ========== 4.9 + 4.10 Derivation and inline TirN ========== -->
+  <section class="lib-section" aria-labelledby="c-deriv">
+    <h2 id="c-deriv">Derivation block · Inline TirN</h2>
+    <p>Derivations are generated by <code>tirjs.derive()</code>, never typed by hand. Results in <code>.g-val</code>, justifications in <code>.g-why</code>, undefined in <code>.g-bot</code>.</p>
+<pre class="g-derivation" aria-label="Derivation">    alphabet ᴳ
+1.  ⟨Հայկ⟩ᴳ = Հ·Ա·Յ·Կ                 <span class="g-why">given; tokenize</span>
+2.  σ:atbash ⟨Հայկ⟩ᴳ = ⟨ՅՔՀՆ⟩ᴳ        <span class="g-why">atbash (i ↦ 37−i), 1</span>
+3.  #⟨ՅՔՀՆ⟩ᴳ = 300+9000+70+400 = <span class="g-val">9770</span>   <span class="g-why">#, 2</span>
+4.  #₁⟨ՅՔՀՆ⟩ᴳ = 9770 ⟶ 23 ⟶ <span class="g-val">5</span>          <span class="g-why">reduce, 3</span></pre>
+    <span class="g-derivation__caption">derive(steps, { format: "unicode" }) · tirjs 0.1</span>
+    <p class="g-prose" style="margin:0">In running text: <span class="g-tirn">#⟨Հայկ⟩ᴳ = 431</span>, and in strict mode <span class="g-tirn">#ˢ⟨Հուր⟩ᴬ = <span class="g-bottom">⊥</span></span>.</p>
+  </section>
+
+  <!-- ========== 4.11 Letter tiles ========== -->
+  <section class="lib-section" aria-labelledby="c-letter">
+    <h2 id="c-letter">Letter tiles</h2>
+    <p>A word spelled out with each letter's values. Order: numeric, then serial.</p>
+    <ul class="g-letters" aria-label="Letters of Հայկ in Grabar">
+      <li class="g-letter"><span class="g-letter__glyph">Հ</span><span class="g-letter__vals"># 70 · № 16</span></li>
+      <li class="g-letter"><span class="g-letter__glyph">Ա</span><span class="g-letter__vals"># 1 · № 1</span></li>
+      <li class="g-letter"><span class="g-letter__glyph">Յ</span><span class="g-letter__vals"># 300 · № 21</span></li>
+      <li class="g-letter"><span class="g-letter__glyph">Կ</span><span class="g-letter__vals"># 60 · № 15</span></li>
+    </ul>
+  </section>
+
+  <!-- ========== 4.12 Value table ========== -->
+  <section class="lib-section" aria-labelledby="c-table">
+    <h2 id="c-table">Value table</h2>
+    <p>For comparisons across words, alphabets or modes. Numbers right-aligned in mono.</p>
+    <div class="g-table-wrap">
+      <table class="g-table">
+        <thead><tr><th scope="col">word</th><th scope="col">alphabet</th><th scope="col">#</th><th scope="col">#ₖ</th><th scope="col">№</th></tr></thead>
+        <tbody>
+          <tr><td>Հուր</td><td class="g-mono">ᴳ</td><td class="g-num">12670</td><td class="g-num">25</td><td class="g-num">106</td></tr>
+          <tr><td>Հուր</td><td class="g-mono">ᴬ ᵈ</td><td class="g-num">12670</td><td class="g-num">25</td><td class="g-num">82</td></tr>
+          <tr><td>Հուր</td><td class="g-mono">ᴬ ⁱ</td><td class="g-num">12070</td><td class="g-num">19</td><td class="g-num">82</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ========== 4.13 Notes ========== -->
+  <section class="lib-section" aria-labelledby="c-note">
+    <h2 id="c-note">Notes</h2>
+    <p>Three kinds: plain (assumption), open question, undefined.</p>
+    <aside class="g-note"><span class="g-note__label">assumption</span>Grabar text is entered in classical orthography (լոյս, not լույս).</aside>
+    <aside class="g-note g-note--open"><span class="g-note__label">open question</span>Does any word share a value with its own atbash?</aside>
+    <aside class="g-note g-note--undefined"><span class="g-note__label">⊥ undefined</span>Strict mode leaves Ու without a numeric value, so the sum is undefined.</aside>
+  </section>
+
+  <!-- ========== 4.15 Pager ========== -->
+  <section class="lib-section" aria-labelledby="c-pager">
+    <h2 id="c-pager">Prev / next</h2>
+    <p>At the end of every entry, within the same kind.</p>
+    <nav class="g-pager" aria-label="More experiments">
+      <a href="/experiments/exp-006/"><span class="g-pager__dir">← EXP-006</span>Atbash and its mirror</a>
+      <a class="g-pager__next" href="/experiments/exp-008/"><span class="g-pager__dir">EXP-008 →</span>[NEXT TITLE]</a>
+    </nav>
+  </section>
+</main>
+
+<!-- ========== 4.2 Site footer ========== -->
+<footer class="g-footer">
+  <div class="g-container g-footer__inner">
+    <span>grakarg · armenian letter–number lab</span>
+    <span>computed with <a href="https://www.npmjs.com/package/tirjs">tirjs</a></span>
+  </div>
+</footer>
+</body>
+</html>

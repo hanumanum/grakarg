@@ -1,0 +1,10 @@
+{
+  "calculations": [
+    { "id": "hayk", "text": "Հայկ", "alphabet": "G" },
+    { "id": "hur", "text": "Հուր", "alphabet": "A" },
+    { "id": "hur-grabar", "text": "Հուր", "alphabet": "G" }
+  ],
+  "comparisons": [
+    { "id": "ew-ev", "left": "եւ", "right": "եվ", "alphabet": "A" }
+  ]
+}

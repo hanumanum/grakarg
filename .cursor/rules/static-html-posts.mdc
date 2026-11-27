@@ -1,0 +1,18 @@
+---
+description: Publish the blog as static HTML under experiments/
+alwaysApply: true
+---
+
+# Static HTML posts
+
+The blog is static HTML generated locally and pushed to GitHub.
+
+- The blog root is `experiments/`.
+- `npm run publish` writes `experiments/index.html` and `experiments/exp-NNN/index.html` from `data/experiments.json`.
+- Each file is complete HTML. A reader gets the calculation from the file itself.
+- Link an entry from `experiments/index.html`.
+- Point stylesheets and entry links at relative paths. The stylesheet is `assets/grakarg.css`.
+- Build the HTML with a pure function. Writing the files is the only effect.
+- Do not add an application server, a database, or a page that must fetch data before it can be read.
+
+Serve the repository as the document root. The blog is the `experiments/` directory inside it.

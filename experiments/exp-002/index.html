@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Հուր in two alphabets — Գրակարգ</title>
+<link rel="stylesheet" href="../../assets/grakarg.css">
+</head>
+<body>
+<header class="g-header">
+  <div class="g-container g-header__inner">
+    <a class="g-brand" href="../">
+      <span class="g-brand__mark" aria-hidden="true">#ₖ</span>
+      <span class="g-brand__name">Գրակարգ</span>
+      <span class="g-brand__latin">/ grakarg</span>
+    </a>
+    <nav class="g-nav" aria-label="Main">
+      <a href="/reports/">reports</a>
+      <a href="../" aria-current="page">experiments</a>
+      <a href="/findings/">findings</a>
+      <a href="/tirn/">tirn</a>
+      <a href="/about/">about</a>
+    </nav>
+  </div>
+</header>
+<main class="g-container g-main">
+<article class="g-article">
+  <header class="g-article__head">
+    <div class="g-meta">
+      <span class="g-id g-id--experiment">EXP-002</span>
+      <time datetime="2026-11-26">2026-11-26</time>
+      <span>· alphabet ᴳ ᴬ</span>
+    </div>
+    <h1>Հուր in two alphabets</h1>
+    <p class="g-article__lead" lang="en">Հուր tokenized and scored in Grabar and in all three Ashkharabar modes.</p>
+    <ul class="g-ops" aria-label="Operations used"><li><a class="g-op" href="/tirn/#value">#</a></li><li><a class="g-op" href="/tirn/#serial">№</a></li><li><a class="g-op" href="/tirn/#column">#ₖ</a></li></ul>
+  </header>
+  <div class="g-prose" lang="en">
+    <section>
+<h2>Հուր</h2>
+<ul class="g-letters" aria-label="Letters of Հուր"><li class="g-letter"><span class="g-letter__glyph">Հ</span><span class="g-letter__vals"># 70 · № 16</span></li><li class="g-letter"><span class="g-letter__glyph">Ո</span><span class="g-letter__vals"># 600 · № 24</span></li><li class="g-letter"><span class="g-letter__glyph">Ւ</span><span class="g-letter__vals"># 7000 · № 34</span></li><li class="g-letter"><span class="g-letter__glyph">Ր</span><span class="g-letter__vals"># 5000 · № 32</span></li></ul>
+<pre class="g-derivation" aria-label="Derivation">alphabet ᴳ
+1. ⟨Հուր⟩ᴳ = Հ·Ո·Ւ·Ր    <span class="g-why">given; tokenize</span>
+2. #⟨Հուր⟩ᴳ = 70+600+7000+5000 = <span class="g-val">12670</span>    <span class="g-why">#, 1</span>
+3. #₁⟨Հուր⟩ᴳ = 12670 ⟶ 16 ⟶ <span class="g-val">7</span>    <span class="g-why">reduce, 2</span>
+4. #ₖ⟨Հուր⟩ᴳ = 7+6+7+5 = <span class="g-val">25</span>    <span class="g-why">column sum, 1</span>
+5. №⟨Հուր⟩ᴳ = 16+24+34+32 = <span class="g-val">106</span>    <span class="g-why">№, 1</span>
+6. σ:atbash ⟨Հուր⟩ᴳ = ⟨ՅԽԳԵ⟩ᴳ    <span class="g-why">atbash (i ↦ 37−i), 1</span>
+7. #⟨ՅԽԳԵ⟩ᴳ = 300+40+3+5 = <span class="g-val">348</span>    <span class="g-why">#, 6</span>
+8. #₁⟨ՅԽԳԵ⟩ᴳ = 348 ⟶ 15 ⟶ <span class="g-val">6</span>    <span class="g-why">reduce, 7</span></pre>
+<span class="g-derivation__caption">derive(steps, { format: "unicode" }) · tirjs 1.0.0</span>
+</section>
+<section>
+<h2>Հուր</h2>
+<ul class="g-letters" aria-label="Letters of Հուր"><li class="g-letter"><span class="g-letter__glyph">Հ</span><span class="g-letter__vals"># 70 · № 16</span></li><li class="g-letter"><span class="g-letter__glyph">Ու</span><span class="g-letter__vals"># 7600 · № 34</span></li><li class="g-letter"><span class="g-letter__glyph">Ր</span><span class="g-letter__vals"># 5000 · № 32</span></li></ul>
+<pre class="g-derivation" aria-label="Derivation">alphabet ᴬ
+1. ⟨Հուր⟩ᴬ = Հ·Ու·Ր    <span class="g-why">given; tokenize</span>
+2. #*⟨Հուր⟩ᴬ = { ᵈ 12670 · ⁱ 12070 · ˢ <span class="g-bot">⊥(Ու)</span> }    <span class="g-why">spread, 1</span>
+3. #*ₖ⟨Հուր⟩ᴬ = { ᵈ 25 · ⁱ 19 · ˢ <span class="g-bot">⊥(Ու)</span> }    <span class="g-why">column sum, 1</span>
+4. №⟨Հուր⟩ᴬ = 16+34+32 = <span class="g-val">82</span>    <span class="g-why">№, 1</span>
+5. #ᵈ⟨Հուր⟩ᴬ = 70+7600+5000 = <span class="g-val">12670</span>    <span class="g-why">#ᵈ, 1</span>
+6. #ᵈ₁⟨Հուր⟩ᴬ = 12670 ⟶ 16 ⟶ <span class="g-val">7</span>    <span class="g-why">reduce, 5</span>
+7. σ:atbash ⟨Հուր⟩ᴬ = ⟨ՈԶԸ⟩ᴬ    <span class="g-why">atbash (i ↦ 40−i), 1</span>
+8. #ᵈ⟨ՈԶԸ⟩ᴬ = 600+6+8 = <span class="g-val">614</span>    <span class="g-why">#ᵈ, 7</span>
+9. #ᵈ₁⟨ՈԶԸ⟩ᴬ = 614 ⟶ 11 ⟶ <span class="g-val">2</span>    <span class="g-why">reduce, 8</span></pre>
+<span class="g-derivation__caption">derive(steps, { format: "unicode" }) · tirjs 1.0.0</span>
+</section>
+    <div class="g-table-wrap"><table class="g-table">
+<thead><tr><th scope="col">word</th><th scope="col">alphabet</th><th scope="col">#</th><th scope="col">#ₖ</th><th scope="col">№</th></tr></thead>
+<tbody><tr><td>Հուր</td><td class="g-mono">ᴳ</td><td class="g-num">12670</td><td class="g-num">25</td><td class="g-num">106</td></tr><tr><td>Հուր</td><td class="g-mono">ᴬ ᵈ</td><td class="g-num">12670</td><td class="g-num">25</td><td class="g-num">82</td></tr><tr><td>Հուր</td><td class="g-mono">ᴬ ⁱ</td><td class="g-num">12070</td><td class="g-num">19</td><td class="g-num">82</td></tr><tr><td>Հուր</td><td class="g-mono">ᴬ ˢ</td><td class="g-num"><span class="g-bottom">⊥</span></td><td class="g-num"><span class="g-bottom">⊥</span></td><td class="g-num">82</td></tr></tbody>
+</table></div>
+    
+    <aside class="g-note g-note--undefined"><span class="g-note__label">⊥ undefined</span>Strict mode leaves Ու without a numeric value, so the sum is undefined.</aside>
+  </div>
+  <nav class="g-pager" aria-label="More experiments">
+    <a href="../exp-001/"><span class="g-pager__dir">← EXP-001</span>Հայկ in Grabar</a>
+    <a class="g-pager__next" href="../exp-003/"><span class="g-pager__dir">EXP-003 →</span>եւ and եվ</a>
+  </nav>
+</article>
+</main>
+<footer class="g-footer">
+  <div class="g-container g-footer__inner">
+    <span>grakarg · armenian letter–number lab</span>
+    <span>computed with <a href="https://www.npmjs.com/package/tirjs">tirjs</a></span>
+  </div>
+</footer>
+</body>
+</html>

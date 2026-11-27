@@ -1,0 +1,25 @@
+---
+description: Write a failing test before any task
+alwaysApply: true
+---
+
+# Test-driven development
+
+Every task starts as a test: a feature, a bug fix, a calculation, a visual, or an experiment.
+
+1. Add or extend a test under `src/` that states the behavior. `npm test` runs `node --test`.
+2. Run `npm test` and confirm the new test fails because that behavior is missing.
+3. Write the smallest pure function that makes the test pass.
+4. Run `npm test` again. Keep the change when the suite passes.
+5. Update the documents, including the static HTML post, in that same change.
+
+When a test is wrong, correct the test, confirm it fails for the expected reason, then change the implementation.
+
+```javascript
+// First, in src/calculate.test.js
+test("Grabar Հայկ reduces to 8", () => {
+  assert.equal(calculate("Հայկ", "G").value.decompose.reduced.value, 8);
+});
+
+// Then the function that returns that number.
+```

@@ -1,0 +1,303 @@
+/* ==========================================================================
+   Grakarg — "Lab notebook" stylesheet
+   One file, no build step. Tokens first, then base, layout, components.
+   See STYLE.md for the rules behind every value.
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap");
+
+/* ---------- 1. Tokens ---------- */
+:root {
+  /* ink */
+  --g-ink: #111418;          /* text, borders, header, code ground */
+  --g-ink-2: #2A303A;        /* body copy on white */
+  --g-muted: #4A5361;        /* meta, captions (7.9:1 on white) */
+  --g-on-ink: #FFFFFF;       /* text on --g-ink */
+  --g-on-ink-muted: #B8C0CC; /* secondary text on --g-ink */
+  --g-code-text: #E6EAF0;    /* derivation text */
+
+  /* paper */
+  --g-paper: #FFFFFF;
+  --g-grid: #EEF1F6;         /* notebook grid lines */
+  --g-grid-size: 24px;
+
+  /* entry kinds — the only colours that carry meaning */
+  --g-experiment: #1F4FD1;   /* EXP */
+  --g-finding: #0F7A4A;      /* FIND */
+  --g-report: #111418;       /* REP */
+  --g-undefined: #B3261E;    /* ⊥ only */
+
+  /* links */
+  --g-link: #1F4FD1;
+  --g-link-hover: #123391;
+
+  /* type */
+  --g-font-text: "Noto Sans Armenian", system-ui, sans-serif;
+  --g-font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --g-size-xs: 12px;   /* badges */
+  --g-size-sm: 13px;   /* mono meta, chips */
+  --g-size-md: 16px;   /* card text, body on small screens */
+  --g-size-lg: 18px;   /* lead, article body */
+  --g-size-h3: 21px;
+  --g-size-h2: 28px;
+  --g-size-h1: 38px;
+
+  /* space: 4px base, rhythm follows the 24px grid */
+  --g-s1: 4px; --g-s2: 8px; --g-s3: 12px; --g-s4: 16px;
+  --g-s5: 24px; --g-s6: 32px; --g-s7: 48px; --g-s8: 80px;
+
+  /* lines */
+  --g-border: 1.5px solid var(--g-ink);
+  --g-hairline: 1px solid var(--g-ink);
+
+  /* layout */
+  --g-max: 1120px;
+  --g-read: 720px;     /* reading column */
+  --g-gutter: 32px;
+}
+
+/* ---------- 2. Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  color: var(--g-ink);
+  background-color: var(--g-paper);
+  background-image:
+    linear-gradient(var(--g-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--g-grid) 1px, transparent 1px);
+  background-size: var(--g-grid-size) var(--g-grid-size);
+  font-family: var(--g-font-text);
+  font-size: var(--g-size-md);
+  line-height: 1.6;
+}
+
+a { color: var(--g-link); }
+a:hover { color: var(--g-link-hover); }
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--g-experiment);
+  outline-offset: 2px;
+}
+
+h1, h2, h3 { margin: 0; line-height: 1.15; }
+h1 { font-size: var(--g-size-h1); font-weight: 800; }
+h2 { font-size: var(--g-size-h2); font-weight: 800; }
+h3 { font-size: var(--g-size-h3); font-weight: 600; }
+
+code, pre, kbd, .g-mono { font-family: var(--g-font-mono); }
+
+.g-visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---------- 3. Layout ---------- */
+.g-container {
+  max-width: var(--g-max);
+  margin: 0 auto;
+  padding-inline: var(--g-gutter);
+}
+
+.g-main { padding-block: var(--g-s7) var(--g-s8); }
+
+/* Card grid: 1 → 2 → 3 columns, no breakpoints */
+.g-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--g-s6);
+  align-items: start;
+}
+.g-grid > .g-span-all { grid-column: 1 / -1; }
+
+@media (max-width: 600px) {
+  :root { --g-gutter: 20px; --g-size-h1: 30px; --g-size-h2: 24px; }
+  .g-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- 4. Components ---------- */
+
+/* 4.1 Site header */
+.g-header { background: var(--g-ink); color: var(--g-on-ink); }
+.g-header__inner {
+  display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: var(--g-s4);
+  padding-block: 18px;
+}
+.g-brand {
+  display: flex; align-items: center; gap: var(--g-s3);
+  color: var(--g-on-ink); text-decoration: none;
+}
+.g-brand:hover { color: var(--g-on-ink); }
+.g-brand__mark {
+  font-family: var(--g-font-mono); font-size: var(--g-size-sm);
+  border: 1px solid var(--g-on-ink); padding: 4px 8px;
+}
+.g-brand__name { font-size: 22px; font-weight: 800; }
+.g-brand__latin {
+  font-family: var(--g-font-mono); font-size: var(--g-size-sm);
+  color: var(--g-on-ink-muted);
+}
+.g-nav { display: flex; flex-wrap: wrap; gap: 20px; }
+.g-nav a {
+  font-family: var(--g-font-mono); font-size: 14px;
+  color: var(--g-on-ink); text-decoration: none;
+  padding-block: 10px; /* 44px touch target with line-height */
+}
+.g-nav a:hover, .g-nav a[aria-current="page"] {
+  color: var(--g-on-ink); text-decoration: underline; text-underline-offset: 4px;
+}
+
+/* 4.2 Site footer */
+.g-footer { border-top: var(--g-border); background: var(--g-paper); }
+.g-footer__inner {
+  display: flex; flex-wrap: wrap; justify-content: space-between;
+  gap: var(--g-s3); padding-block: 22px;
+  font-family: var(--g-font-mono); font-size: var(--g-size-sm);
+  color: var(--g-muted);
+}
+
+/* 4.3 Entry ID badge — EXP-007, FIND-003, REP-002 */
+.g-id {
+  display: inline-block;
+  font-family: var(--g-font-mono); font-size: var(--g-size-xs);
+  font-weight: 600; letter-spacing: 0.02em;
+  padding: 3px 8px; color: var(--g-on-ink);
+  background: var(--g-ink);
+}
+.g-id--experiment { background: var(--g-experiment); }
+.g-id--finding { background: var(--g-finding); }
+.g-id--report { background: var(--g-report); }
+
+/* 4.4 Meta row — badge + date + alphabet */
+.g-meta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  font-family: var(--g-font-mono); font-size: var(--g-size-sm);
+  color: var(--g-muted);
+}
+
+/* 4.5 Operator chips — the TirN operations an entry uses */
+.g-ops { display: flex; flex-wrap: wrap; gap: var(--g-s2); padding: 0; margin: 0; list-style: none; }
+.g-op {
+  font-family: var(--g-font-mono); font-size: var(--g-size-sm);
+  border: var(--g-hairline); padding: 3px 8px; background: var(--g-paper);
+}
+a.g-op { color: var(--g-ink); text-decoration: none; }
+a.g-op:hover { background: var(--g-ink); color: var(--g-on-ink); }
+
+/* 4.6 Card — log entry */
+.g-card {
+  background: var(--g-paper); border: var(--g-border);
+  padding: var(--g-s5);
+  display: flex; flex-direction: column; gap: var(--g-s3);
+}
+.g-card__title a { color: var(--g-ink); text-decoration: none; }
+.g-card__title a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.g-card__text { margin: 0; color: var(--g-ink-2); line-height: 1.55; }
+.g-card__formula {
+  font-family: var(--g-font-mono); font-size: var(--g-size-sm);
+  color: var(--g-muted);
+}
+
+/* 4.7 Featured entry — text left, derivation right */
+.g-feature {
+  background: var(--g-paper); border: var(--g-border);
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+.g-feature__body {
+  padding: var(--g-s6);
+  display: flex; flex-direction: column; gap: var(--g-s4);
+}
+.g-feature__lead { margin: 0; font-size: var(--g-size-lg); color: var(--g-ink-2); }
+.g-feature .g-derivation { border: 0; margin: 0; }
+
+/* 4.8 Section label — "// log" */
+.g-label {
+  margin: var(--g-s4) 0 0;
+  font-family: var(--g-font-mono); font-size: 15px; font-weight: 600;
+  color: var(--g-muted);
+}
+.g-label::before { content: "// "; }
+
+/* 4.9 Derivation block — numbered TirN lines */
+.g-derivation {
+  margin: var(--g-s5) 0;
+  background: var(--g-ink); color: var(--g-code-text);
+  padding: var(--g-s6);
+  font-family: var(--g-font-mono); font-size: 14px; line-height: 1.9;
+  overflow-x: auto; white-space: pre; tab-size: 4;
+}
+.g-derivation .g-why { color: var(--g-on-ink-muted); }     /* justification column */
+.g-derivation .g-val { color: #FFFFFF; font-weight: 600; }   /* the result */
+.g-derivation .g-bot { color: #FF8A80; }                      /* ⊥ on dark (5.9:1) */
+.g-derivation__caption {
+  display: block; margin-top: calc(-1 * var(--g-s4));
+  font-family: var(--g-font-mono); font-size: var(--g-size-sm); color: var(--g-muted);
+}
+
+/* 4.10 Inline TirN */
+.g-tirn {
+  font-family: var(--g-font-mono); font-size: 0.92em;
+  background: var(--g-grid); padding: 1px 5px; white-space: nowrap;
+}
+.g-bottom { color: var(--g-undefined); font-weight: 600; }
+
+/* 4.11 Letter tile — one letter with its values */
+.g-letters { display: flex; flex-wrap: wrap; gap: var(--g-s2); padding: 0; margin: 0; list-style: none; }
+.g-letter {
+  min-width: 64px; border: var(--g-border); background: var(--g-paper);
+  padding: var(--g-s2) var(--g-s3); text-align: center;
+}
+.g-letter__glyph { display: block; font-size: 28px; font-weight: 800; line-height: 1.2; }
+.g-letter__vals {
+  display: block; font-family: var(--g-font-mono); font-size: var(--g-size-xs);
+  color: var(--g-muted);
+}
+
+/* 4.12 Value table */
+.g-table-wrap { overflow-x: auto; border: var(--g-border); background: var(--g-paper); margin: var(--g-s5) 0; }
+.g-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.g-table th, .g-table td { padding: 10px var(--g-s4); text-align: left; border-bottom: 1px solid var(--g-grid); }
+.g-table th {
+  font-family: var(--g-font-mono); font-size: var(--g-size-sm); font-weight: 600;
+  background: var(--g-ink); color: var(--g-on-ink);
+}
+.g-table td.g-num { font-family: var(--g-font-mono); text-align: right; }
+.g-table tr:last-child td { border-bottom: 0; }
+
+/* 4.13 Note — assumption, open question, ⊥ warning */
+.g-note {
+  border: var(--g-border); background: var(--g-paper);
+  padding: var(--g-s4) var(--g-s5); margin: var(--g-s5) 0;
+}
+.g-note__label {
+  display: block; margin-bottom: var(--g-s1);
+  font-family: var(--g-font-mono); font-size: var(--g-size-sm); font-weight: 600;
+}
+.g-note--open .g-note__label { color: var(--g-experiment); }
+.g-note--undefined .g-note__label { color: var(--g-undefined); }
+
+/* 4.14 Article — a single entry page */
+.g-article { max-width: var(--g-read); }
+.g-article__head { display: flex; flex-direction: column; gap: var(--g-s4); margin-bottom: var(--g-s6); }
+.g-article__lead { margin: 0; font-size: var(--g-size-lg); color: var(--g-ink-2); }
+.g-prose { font-size: var(--g-size-lg); line-height: 1.7; color: var(--g-ink-2); }
+.g-prose h2 { margin: var(--g-s7) 0 var(--g-s4); color: var(--g-ink); }
+.g-prose h3 { margin: var(--g-s6) 0 var(--g-s3); color: var(--g-ink); }
+.g-prose p, .g-prose ul, .g-prose ol { margin: 0 0 var(--g-s4); }
+
+/* 4.15 Prev / next */
+.g-pager {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--g-s4); margin-top: var(--g-s7);
+}
+.g-pager a {
+  display: flex; flex-direction: column; gap: var(--g-s1);
+  border: var(--g-border); background: var(--g-paper);
+  padding: var(--g-s4); text-decoration: none; color: var(--g-ink);
+}
+.g-pager a:hover { background: var(--g-ink); color: var(--g-on-ink); }
+.g-pager__dir { font-family: var(--g-font-mono); font-size: var(--g-size-sm); color: inherit; opacity: 0.75; }
+.g-pager__next { text-align: right; }

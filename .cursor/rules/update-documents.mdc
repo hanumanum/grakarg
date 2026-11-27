@@ -1,0 +1,15 @@
+---
+description: Record every calculation, research, visual, and experiment in the docs
+alwaysApply: true
+---
+
+# Update the documents
+
+Every calculation, research note, visual, and experiment updates the documents in the same change.
+
+1. Write the result into the static HTML post that presents it (`experiments/`), then regenerate with `npm run publish`.
+2. Update `README.md` when a command, public function, sample number, or workflow changed.
+3. Update any other doc that work made stale.
+4. Leave the written record matching what the code and the run actually produced.
+
+A number, figure, or conclusion that exists only in chat is unfinished. It belongs in a document.

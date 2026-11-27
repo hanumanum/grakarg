@@ -1,0 +1,22 @@
+---
+description: Keep shared helpers in src/utils
+alwaysApply: true
+---
+
+# Utilities
+
+Any utility lives in `src/utils/`.
+
+- A utility is a shared helper: parsing, lookup, formatting, or another function reused outside one calculation.
+- Put the helper at `src/utils/<name>.js` and its test beside it, `src/utils/<name>.test.js`.
+- Keep a calculation in `src/` when it only serves that calculation.
+- Import the helper from `src/utils/`. Do not leave a second copy next to the caller.
+
+```javascript
+import { parseSamples } from "./utils/samples.js";
+```
+
+```javascript
+// A shared parser does not belong beside the command.
+import { parseSamples } from "./samples.js";
+```

@@ -1,0 +1,23 @@
+---
+description: Keep calculation and experiment inputs in data/
+alwaysApply: true
+---
+
+# Data folder
+
+All data for calculations and experiments lives in `data/`.
+
+- Put texts, alphabets, pairs, and other inputs in a file under `data/`, such as `data/samples.json`.
+- Pass that data into pure functions. Reading the file stays at the edge.
+- A new calculation or experiment adds or edits a file in `data/` in the same change as its test.
+- Do not copy those inputs into `src/`, tests, or the command’s default path.
+
+```javascript
+const hayk = calculation(samples, "hayk");
+calculate(hayk.text, hayk.alphabet);
+```
+
+```javascript
+// The text belongs in data/samples.json, not in the call.
+calculate("Հայկ", "G");
+```

@@ -1,0 +1,34 @@
+{
+  "experiments": [
+    {
+      "id": "EXP-001",
+      "title": "Հայկ in Grabar",
+      "date": "2026-11-26",
+      "alphabets": ["G"],
+      "ops": ["#", "№", "#ₖ", "σ:atbash"],
+      "lead": "Value, reduction, column sum, serial, and atbash of Հայկ in Grabar.",
+      "calculations": ["hayk"],
+      "comparisons": []
+    },
+    {
+      "id": "EXP-002",
+      "title": "Հուր in two alphabets",
+      "date": "2026-11-26",
+      "alphabets": ["G", "A"],
+      "ops": ["#", "№", "#ₖ"],
+      "lead": "Հուր tokenized and scored in Grabar and in all three Ashkharabar modes.",
+      "calculations": ["hur-grabar", "hur"],
+      "comparisons": []
+    },
+    {
+      "id": "EXP-003",
+      "title": "եւ and եվ",
+      "date": "2026-11-26",
+      "alphabets": ["A"],
+      "ops": ["#", "№", "#ₖ"],
+      "lead": "Whether եւ and եվ match as an anagram and under value, column sum, and serial in Ashkharabar.",
+      "calculations": [],
+      "comparisons": ["ew-ev"]
+    }
+  ]
+}
